@@ -1,0 +1,2 @@
+"1000";
+"|cff00A8EB[ItemShop]|r |cffFFFFFFThis item selling limit done!|r";

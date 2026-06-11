@@ -1,0 +1,205 @@
+-Cynex Studio
+
+
+
+* Category and Sub Category Algorithm:
+	* Category and sub category is unlimited.
+	* How can i add new category or increase sub category or remove category?
+
+		-> in uiItemShop.py <-
+
+		* You can add like more category example like this.
+		* If sub category is empty this category work only with type.
+		
+
+		itemShopCategoryData = {
+			0:{
+				"name":localeInfo.CATEGORY_0_NAME,
+				"subCategory":[localeInfo.CATEGORY_0_SUB_0_NAME,localeInfo.CATEGORY_0_SUB_1_NAME,localeInfo.CATEGORY_0_SUB_2_NAME],
+				},
+			1:{
+				"name":localeInfo.CATEGORY_1_NAME,
+				"subCategory":[localeInfo.CATEGORY_1_SUB_0_NAME,localeInfo.CATEGORY_1_SUB_1_NAME,localeInfo.CATEGORY_1_SUB_2_NAME,localeInfo.CATEGORY_1_SUB_3_NAME,localeInfo.CATEGORY_1_SUB_4_NAME,localeInfo.CATEGORY_1_SUB_5_NAME],
+				},
+			2:{
+				"name":localeInfo.CATEGORY_2_NAME,
+				"subCategory":[localeInfo.CATEGORY_2_SUB_0_NAME,localeInfo.CATEGORY_2_SUB_1_NAME,localeInfo.CATEGORY_2_SUB_2_NAME,localeInfo.CATEGORY_2_SUB_3_NAME],
+				},
+			3:{
+				"name":localeInfo.CATEGORY_3_NAME,
+				"subCategory":[localeInfo.CATEGORY_3_SUB_0_NAME,localeInfo.CATEGORY_3_SUB_1_NAME,localeInfo.CATEGORY_3_SUB_2_NAME,localeInfo.CATEGORY_3_SUB_3_NAME,localeInfo.CATEGORY_3_SUB_4_NAME,localeInfo.CATEGORY_3_SUB_5_NAME,localeInfo.CATEGORY_3_SUB_6_NAME,localeInfo.CATEGORY_3_SUB_7_NAME],
+				},
+			4:{
+				"name":localeInfo.CATEGORY_4_NAME,
+				"subCategory":[localeInfo.CATEGORY_4_SUB_0_NAME, localeInfo.CATEGORY_4_SUB_1_NAME, localeInfo.CATEGORY_4_SUB_2_NAME, localeInfo.CATEGORY_4_SUB_3_NAME],
+				},
+			5:{
+				"name":localeInfo.CATEGORY_5_NAME,
+				"subCategory":[localeInfo.CATEGORY_5_SUB_0_NAME, localeInfo.CATEGORY_5_SUB_1_NAME],
+				},
+			6:{
+				"name":localeInfo.CATEGORY_6_NAME,
+				"subCategory":[localeInfo.CATEGORY_6_SUB_0_NAME, localeInfo.CATEGORY_6_SUB_1_NAME, localeInfo.CATEGORY_6_SUB_2_NAME],
+				},
+			7:{
+				"name":localeInfo.CATEGORY_7_NAME,
+				"subCategory":[localeInfo.CATEGORY_7_SUB_0_NAME, localeInfo.CATEGORY_7_SUB_1_NAME],
+				},
+			8:{
+				"name":localeInfo.CATEGORY_8_NAME,
+				"subCategory":[localeInfo.CATEGORY_8_SUB_0_NAME, localeInfo.CATEGORY_8_SUB_1_NAME],
+				},
+			9:{
+				"name":localeInfo.CATEGORY_9_NAME,
+				"subCategory":[],
+				},
+			10:{
+				"name":localeInfo.CATEGORY_10_NAME,
+				"subCategory":[],
+				},
+		}
+
+* Banner Algorithm:
+	* Banner config in py.
+	* If you don't want show banner set banner list like this. -> in uiItemShop.py <-
+		# [[FILENAMES],[CATEGORY, SUB_CATEGORY]]
+		eventCategory = []
+
+	* Banner window max size is 750x122, max banner count 3, minimum is 1.
+	* 1 Banner need be size 750x122.
+	* 2 Banner need be size 375x122.
+	* 3 Banner need be size 250x122.
+
+	* How can i edit banner?
+		-> in uiItemShop.py <-
+
+		You can set banner data in this list like this example.
+		Image list for show image. Category and sub category for when player clicking banner to show banner event item.
+
+		# If you remove all banner data in list. Not showing any banner. Banner max banner count is 3, minimum 1.
+		eventCategory = [
+			# [[BANNER_DEFAULT,BANNER_UP],[CATEGORY, SUB_CATEGORY]]
+			[["costume_banner_0.tga","costume_banner_1.tga"],[0,0]],#1 Banner
+			[["costume_banner_0.tga","costume_banner_1.tga"],[0,1]],#2 Banner
+			[["costume_banner_0.tga","costume_banner_1.tga"],[0,2]],#3 Banner
+		]
+
+* Item Add-Remove-Set Algorithm:
+	-> in mysql  player.ishop_data <-
+
+	Have many example in table. Just set to field with name.
+
+* Reload System when game active:
+
+	Gm player need write /reload z.
+
+* Wheel Algorithm
+
+	-> uiItemShop.py
+	
+		-> When you open wheel and u see random items show. From getting item vnum and count this list.
+
+			wheel_random_items = [\
+				[39115,10],[39110,1],[39111,1],[39112,1],[39105,1],[39106,1],[39107,1],[39108,1],[39119,1],[39120,1],[39118,1],[50330,1],[50331,1],[50332,1],[83030,1],[83031,1],[83032,1]\
+				,[83033,10],[83034,1],[83035,1],[83036,1],[83037,1],[72351,1],[100400,1],[83040,1],[100700,1],[100500,1],[72735,1],[83044,1],[83045,1],[83046,1],[83047,1],[83048,1],[100101,1]
+			]
+		
+		-> How to change wheel design fast.
+		
+			WHEEL_DIR ="d:/ymir work/ui/game/ishop/wheel/default/"
+	
+	-> cmd_general.cpp
+
+		-> Item getting from these lists:
+		
+			// Important items
+			std::vector<std::pair<long, long>> m_important_item = {
+				{50300,1},
+				{51501,1},
+				{51502,1},
+				{50619,1},
+				{39115,1},
+				{39105,1},
+			};
+
+			// normal items
+			std::map<std::pair<long, long>, int> m_normal_item = {
+				{{71228,1},30},
+				 {{71243,1},30},
+				 {{83028,1},30},
+				 {{83030,1},30},
+				 {{78001,1},30},
+				 {{78002,1},30},
+				 {{71072,1},30},
+				 {{71025,1},30},
+				 {{70508,1},30},
+				 {{66001,1},30},
+				 {{66002,1},30},
+				 {{66003,1},30},
+				 {{66004,1},30},
+				 {{66005,1},30},
+				 {{66006,1},30},
+				 {{66007,1},30},
+				 {{66008,1},30},
+				 {{50923,1},30},
+				 {{50921,1},30},
+				 {{50310,1},30},
+				 {{50124,1},30},
+				 {{50036,1},30},
+				 {{50269,1},30},
+				 {{50270,1},30},
+				 {{50527,1},30},
+				 {{50617,1},30},
+				 {{50619,1},30},
+				 {{50616,1},30},
+				 {{50638,1},30},
+				 {{50615,1},30},
+				 {{50618,1},30},
+				 {{39115,1},30},
+				 {{39110,1},30},
+				 {{39111,1},30},
+				 {{39112,1},30},
+				 {{39105,1},30},
+				 {{39106,1},30},
+				 {{39107,1},30},
+				 {{39108,1},30},
+				 {{39119,1},30},
+				 {{39120,1},30},
+				 {{39118,1},30},
+				 {{50330,1},30},
+				 {{50331,1},30},
+				 {{50332,1},30},
+				 {{83030,1},30},
+				 {{83031,1},30},
+				 {{83032,1},30},
+				 {{83033,1},30},
+				 {{83034,1},30},
+				 {{83035,1},30},
+				 {{83036,1},30},
+				 {{83037,1},30},
+				 {{72351,1},30},
+				 {{100400,1},30},
+				 {{83040,1},30},
+				 {{100700,1},30},
+				 {{100500,1},30},
+				 {{72735,1},30},
+				 {{83044,1},30},
+				 {{83045,1},30},
+				 {{83046,1},30},
+				 {{83047,1},30},
+				 {{83048,1},30},
+				 {{100101,1},30},
+			};
+
+
+
+
+
+
+
+
+
+
+
+
+

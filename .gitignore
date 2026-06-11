@@ -1,0 +1,26 @@
+# Archives and packaged duplicates
+*.rar
+*.zip
+*.7z
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Build artifacts
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.lib
+
+# Logs and local config
+*.log
+*.tmp
+*.bak
+*.backup
